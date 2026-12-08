@@ -7,6 +7,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   windows:
     runs-on: windows-latest
@@ -37,8 +40,7 @@ jobs:
           files: |
             windows/release/7zIcons.exe
             windows/release/7zIcons-v1.0.0-win64.zip
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          generate_release_notes: true
 
   linux:
     runs-on: ubuntu-latest
