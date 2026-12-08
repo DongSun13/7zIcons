@@ -1,0 +1,17 @@
+# IDE / build
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# runtime data produced by the tool (never commit)
+_backup/
+*.log
+cli.log
+filetype-icons-before.*
+
+# os noise
+Thumbs.db
+desktop.ini
+.DS_Store

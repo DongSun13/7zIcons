@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=7-Zip Icon Theme
+Name[zh_CN]=7-Zip 图标美化
+Comment=Install MoreModern7Zip MIME icons for archive files (per user)
+Exec=bash -c 'd="$(dirname "%k")/../src"; cd "$d" && ./7zIcons-gui.sh'
+Icon=application-x-7z-compressed
+Terminal=false
+Categories=Utility;Settings;

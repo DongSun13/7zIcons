@@ -1,0 +1,60 @@
+name: build
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build 7zIcons.exe
+        shell: pwsh
+        run: ./windows/src/build-exe.ps1
+
+      - name: Verify output
+        shell: pwsh
+        run: |
+          $exe = "windows/release/7zIcons.exe"
+          if (-not (Test-Path $exe)) { throw "build did not produce $exe" }
+          (Get-Item $exe).VersionInfo | Format-List FileVersion, ProductName
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 7zIcons-windows
+          path: windows/release/
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            windows/release/7zIcons.exe
+            windows/release/7zIcons-v1.0.0-win64.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Syntax check shell scripts
+        run: |
+          for f in linux/src/*.sh; do
+            echo "checking $f"
+            bash -n "$f"
+          done
+
+      - name: Verify assets
+        run: |
+          test -f linux/src/mapping.tsv
+          count=$(find linux/assets/icons -name '*.png' | wc -l)
+          echo "icons: $count"
+          test "$count" -gt 0

@@ -1,0 +1,30 @@
+7z	application-x-7z-compressed application-x-7zip
+zip	application-zip application-x-zip
+rar	application-vnd.rar application-x-rar
+tar	application-x-tar
+gz	application-gzip application-x-gzip application-x-compressed-tar
+bz2	application-x-bzip application-x-bzip-compressed-tar
+xz	application-x-xz application-x-xz-compressed-tar
+zst	application-zstd application-x-zstd
+lzma	application-x-lzma application-x-lzma-compressed-tar
+z	application-x-compress
+iso	application-x-iso9660-image application-x-cd-image
+cab	application-vnd.ms-cab-compressed
+jar	application-x-java-archive application-java-archive
+war	application-x-war
+apfs	application-x-apfs
+squashfs	application-x-squashfs-image application-x-squashfs
+split	application-x-split
+001	application-x-split
+wim	application-x-wim
+vhd	application-x-vhd
+ntfs	application-x-ntfs
+hfs	application-x-hfs
+fat	application-x-fat
+dmg	application-x-dmg
+deb	application-vnd.debian.binary-package
+rpm	application-x-rpm
+arj	application-x-arj
+cpio	application-x-cpio
+lzh	application-x-lzh
+xar	application-x-xar
